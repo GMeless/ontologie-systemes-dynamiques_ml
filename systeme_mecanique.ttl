@@ -1,0 +1,56 @@
+@prefix mex: <http://mecanique-industrielle.org/ontologie#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mex:Moteur_M1 a mex:Moteur ;
+    rdfs:label "Moteur principal"@fr ;
+    mex:possedeCapteur mex:Capteur_ACC1 .
+
+mex:aFrequenceHz a owl:DatatypeProperty ;
+    rdfs:range xsd:float .
+
+mex:estPartDe a owl:ObjectProperty ;
+    rdfs:domain mex:Roulement ;
+    rdfs:range mex:Machine .
+
+mex:indiqueDéfaut a owl:ObjectProperty ;
+    rdfs:domain mex:Signal ;
+    rdfs:range mex:DefautMecanique .
+
+mex:possedeCapteur a owl:ObjectProperty ;
+    rdfs:domain mex:Machine ;
+    rdfs:range mex:Capteur .
+
+mex:produitSignal a owl:ObjectProperty ;
+    rdfs:domain mex:Capteur ;
+    rdfs:range mex:Signal .
+
+mex:Accelerometre a owl:Class ;
+    rdfs:subClassOf mex:Capteur .
+
+mex:Capteur_ACC1 a mex:Accelerometre ;
+    rdfs:label "Accéléromètre axe X"@fr ;
+    mex:produitSignal mex:Signal_S2 .
+
+mex:Defaut_D1 a mex:DefautMecanique ;
+    rdfs:label "Défaut piste intérieure"@fr .
+
+mex:Moteur a owl:Class ;
+    rdfs:subClassOf mex:Machine .
+
+mex:Roulement a owl:Class .
+
+mex:Signal_S2 a mex:Signal ;
+    rdfs:label "Signal défaut 440Hz"@fr ;
+    mex:aFrequenceHz "440.0"^^xsd:float ;
+    mex:indiqueDéfaut mex:Defaut_D1 .
+
+mex:DefautMecanique a owl:Class .
+
+mex:Capteur a owl:Class .
+
+mex:Machine a owl:Class .
+
+mex:Signal a owl:Class .
+
